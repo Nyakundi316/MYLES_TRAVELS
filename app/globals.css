@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #07160d;
+  --foreground: #f7efe3;
 }
 
 @theme inline {
@@ -10,17 +10,93 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-ink: #0b2a30;
+  --color-reef: #1d8ea4;
+  --color-shell: #f4ead6;
+  --color-dusk: #f7efe3;
+  --color-ember: #f2a35e;
+  /* from the company profile: the cover green, the logo's sage, the acacia's brown */
+  --color-canopy: #2c6a2f;
+  --color-thicket: #10260f;
+  --color-sage: #b4c7ae;
+  --color-bark: #3e2414;
+
+  --animate-rise: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-arrive: arrive 0.9s ease-out both;
+  --animate-shore: shore 7s ease-in-out infinite;
+  --animate-nudge: nudge 1.8s ease-in-out infinite;
+  /* header hovers: the handset rings once, the acacia catches a gust */
+  --animate-ring: ring 0.7s ease-in-out;
+  --animate-sway: sway 1.1s cubic-bezier(0.36, 0, 0.3, 1);
+
+  @keyframes rise {
+    from {
+      transform: translateY(108%);
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes shore {
+    0%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.95;
+    }
+    50% {
+      transform: translateY(11px);
+      opacity: 0.55;
+    }
+  }
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: scaleY(0.6);
+      transform-origin: top;
+    }
+    50% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+  }
+  @keyframes ring {
+    15% {
+      transform: rotate(-16deg);
+    }
+    30% {
+      transform: rotate(13deg);
+    }
+    45% {
+      transform: rotate(-9deg);
+    }
+    60% {
+      transform: rotate(6deg);
+    }
+    75% {
+      transform: rotate(-2deg);
+    }
+  }
+  @keyframes sway {
+    25% {
+      transform: rotate(-5deg);
+    }
+    55% {
+      transform: rotate(3deg);
+    }
+    80% {
+      transform: rotate(-1deg);
+    }
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
