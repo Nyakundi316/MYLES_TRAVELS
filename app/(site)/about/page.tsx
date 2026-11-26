@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import * as motion from "motion/react-client";
-import AcaciaMark from "../../components/AcaciaMark";
+import LogoWatermark from "../../components/LogoWatermark";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -12,7 +12,7 @@ export default function AboutPage() {
   return (
     <section className="relative flex-1 overflow-hidden bg-shell text-bark">
       {/* the profile runs a faint logo behind every page; same idea, pushed off the edge */}
-      <AcaciaMark className="pointer-events-none absolute -right-[18vw] top-16 w-[72vw] max-w-[1100px] text-canopy/7" />
+      <LogoWatermark className="pointer-events-none absolute -right-[18vw] top-16 w-[72vw] max-w-[1100px] text-canopy/7" />
 
       <div className="relative mx-auto grid max-w-7xl gap-y-12 px-5 pb-24 pt-16 md:grid-cols-12 md:gap-x-8 md:px-10 md:pb-32 md:pt-28">
         <div className="md:col-span-8 lg:col-span-7">

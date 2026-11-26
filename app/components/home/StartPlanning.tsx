@@ -1,6 +1,6 @@
 import Link from "next/link";
 import * as motion from "motion/react-client";
-import AcaciaMark from "../AcaciaMark";
+import LogoWatermark from "../LogoWatermark";
 import { CarHireLink } from "../SiteHeader";
 import { CONTACT } from "../../site";
 
@@ -18,7 +18,7 @@ export default function StartPlanning() {
       aria-labelledby="start-title"
       className="relative overflow-hidden bg-[#07160d] bg-[radial-gradient(ellipse_at_8%_115%,rgba(44,106,47,0.55),transparent_55%)] text-dusk"
     >
-      <AcaciaMark className="pointer-events-none absolute -right-[14vw] -top-12 w-[62vw] max-w-[900px] text-sage/[0.045]" />
+      <LogoWatermark className="pointer-events-none absolute -right-[14vw] -top-12 w-[62vw] max-w-[900px] text-sage/[0.045]" />
 
       <div className="relative mx-auto grid max-w-7xl gap-y-16 px-5 py-24 md:grid-cols-12 md:gap-x-10 md:px-10 md:py-36">
         <div className="md:col-span-7">

@@ -1,10 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useScroll } from "motion/react";
-import AcaciaMark from "./AcaciaMark";
+import emblem from "@/public/brand/myles-emblem.png";
 import { BUSINESS, CONTACT, NAV } from "../site";
 
 // The highlight behind whichever nav link is under the pointer. `glide` is false when it was
@@ -61,9 +62,14 @@ export default function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             overlay && !frosted ? "py-5 md:py-7" : "py-3.5 md:py-4"
           }`}
         >
-          <Link href="/" onClick={close} aria-label={`${BUSINESS}, home`} className="group flex items-end gap-1.5">
-            <AcaciaMark className="mb-1 w-9 origin-[49%_98%] text-sage motion-safe:group-hover:animate-sway" />
-            <span className="font-display text-[1.7rem] leading-none italic tracking-tight">Myles</span>
+          <Link
+            href="/"
+            onClick={close}
+            aria-label={`${BUSINESS}, home`}
+            // the artwork was drawn on white, so it brings a scrap of paper with it onto the dark bar
+            className="group shrink-0 rounded-xl bg-dusk px-1.5 py-1 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.8)]"
+          >
+            <Image src={emblem} alt="" sizes="56px" loading="eager" className="w-14 origin-[28%_90%] motion-safe:group-hover:animate-sway" />
           </Link>
 
           <nav aria-label="Primary" onMouseLeave={() => point(null)} className="relative hidden items-center text-sm md:flex">
