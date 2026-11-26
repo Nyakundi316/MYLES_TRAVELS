@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PHOTOS } from "@/app/components/hero/journey";
-import { CONTACT, whatsapp } from "../../site";
+import { CONTACT, DRIVER_PER_DAY, kes, whatsapp } from "../../site";
 import HireDesk from "./hire-desk";
 
 export const metadata: Metadata = {
   title: "Car hire in Nairobi",
   description:
-    "Self-drive and chauffeur-driven car hire from Nairobi: Land Cruisers, Prado, HiAce tour vans, Coaster buses, Mercedes C-Class and Nissan Sylphy. Daily, weekly and long-term.",
+    "Self-drive and chauffeur-driven car hire from Nairobi: saloons, SUVs, Land Cruisers, minivans, HiAce tour vans and Coaster buses, priced by the day with lower rates by the week and the month.",
 };
 
 const STEPS = [
@@ -28,7 +28,7 @@ const QUESTIONS = [
   ["Do you do weddings, events and long hires?", "Yes: weddings, conferences and launches, or hire that runs for months. Send the dates and how many vehicles you need."],
   [
     "What will it cost?",
-    "That depends on the vehicle, the dates and whether you take a driver. Send a request and we’ll come back with the exact price. Nothing is booked until you’ve agreed to it.",
+    `Each vehicle has a daily rate that drops for hires of 7 days or more, and again from 30. A driver adds ${kes(DRIVER_PER_DAY)} a day. Fuel is extra, and self-drive takes a refundable deposit. Put your dates in and the booking sheet adds it up; nothing is booked until you’ve agreed the exact price with us.`,
   ],
 ] as const;
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import * as motion from "motion/react-client";
-import { FLEET } from "../../site";
+import { FLEET, VEHICLE_GROUPS, kes } from "../../site";
 
 // Two kinds of visitor land on the home page: people planning a trip, and people who only need a
 // vehicle. Same company, two desks, so each gets its own half instead of sharing one list.
@@ -67,13 +67,24 @@ export default function TwoDesks() {
             <h2 className="mt-5 text-balance font-display text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.02] tracking-[-0.02em]">Or just take the keys.</h2>
             <p className="mt-4 max-w-sm text-thicket/75">Self-drive or with a driver, by the day, the week or the month.</p>
 
+            {/* the fleet by type rather than car by car, so the list holds its size as vehicles are added */}
             <ul className="mt-8 border-t border-thicket/15">
-              {FLEET.map((car) => (
-                <li key={car.model} className="flex items-baseline justify-between gap-4 border-b border-thicket/15 py-3">
-                  <span className="font-display text-[1.15rem] leading-snug">{car.model}</span>
-                  <span className="shrink-0 text-[11px] font-medium uppercase tracking-[0.14em] text-canopy">{car.kind}</span>
-                </li>
-              ))}
+              {VEHICLE_GROUPS.map(([group, name]) => {
+                const cars = FLEET.filter((car) => car.group === group);
+                return (
+                  <li key={group} className="border-b border-thicket/15 py-4">
+                    <p className="flex items-baseline justify-between gap-4">
+                      <span className="font-display text-[1.3rem] leading-snug">{name}</span>
+                      <span className="shrink-0 text-sm tabular-nums">
+                        <span className="text-thicket/60">from </span>
+                        {kes(Math.min(...cars.map((car) => car.rates.day)))}
+                        <span className="text-thicket/60">/day</span>
+                      </span>
+                    </p>
+                    <p className="mt-1 text-pretty text-sm text-thicket/65">{cars.map((car) => car.model.replace(/^(Toyota|Nissan|Mercedes-Benz) /, "")).join(", ")}</p>
+                  </li>
+                );
+              })}
             </ul>
 
             <Link

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { mailto, whatsapp, type Vehicle } from "../../site";
+import { motion } from "motion/react";
+import { DRIVER_PER_DAY, RATE_BANDS, bandFor, kes, mailto, quote, whatsapp, type Vehicle } from "../../site";
 import { FLEET_PHOTOS } from "./fleet-photos";
 
 export const DRIVING = ["Self-drive", "With a driver"] as const;
@@ -15,6 +16,8 @@ export function hireDays({ from, until }: Pick<Trip, "from" | "until">) {
   const nights = Math.round((Date.parse(until) - Date.parse(from)) / 86_400_000);
   return nights < 0 ? null : Math.max(1, nights);
 }
+
+export const daysLabel = (days: number) => (days === 1 ? "1 day" : `${days} days`);
 
 export const shortDate = (iso: string) => new Date(`${iso}T12:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
@@ -90,6 +93,7 @@ export default function BookingSheet({
 
   const driving: Driving = shown?.driverOnly ? "With a driver" : trip.driving;
   const days = hireDays(trip);
+  const estimate = shown && days ? quote(shown, days, driving === "With a driver") : null;
   const edit = (key: "place" | "from" | "until") => (event: ChangeEvent<HTMLInputElement>) => onTrip({ ...trip, [key]: event.target.value });
 
   function send(event: FormEvent<HTMLFormElement>) {
@@ -103,16 +107,16 @@ export default function BookingSheet({
       `Car hire request: ${shown.model} (${shown.kind})`,
       `Driving: ${driving}`,
       `Pick-up: ${day(trip.from)}${get("time") ? ` at ${get("time")}` : ""}, ${trip.place}`,
-      `Return: ${day(trip.until)}${days ? ` (${days} ${days === 1 ? "day" : "days"})` : ""}`,
-      "",
-      `Name: ${get("name")}`,
-      `Reach me on: ${get("reach")}`,
+      `Return: ${day(trip.until)}${days ? ` (${daysLabel(days)})` : ""}`,
     ];
+    // the figure they saw, so the desk confirms against the same number
+    if (estimate) lines.push(`Estimate on the site: ${kes(estimate.total)} (${kes(estimate.rate)} a day${estimate.driver ? `, driver ${kes(estimate.driver)}` : ""})`);
+    lines.push("", `Name: ${get("name")}`, `Reach me on: ${get("reach")}`);
     if (get("notes")) lines.push("", get("notes"));
     const text = lines.join("\n");
 
     const via = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "email" ? "email" : "whatsapp";
-    if (via === "email") window.location.href = mailto(`Car hire request: ${shown.model}, ${trip.from} to ${trip.until}`, text);
+    if (via === "email") window.location.assign(mailto(`Car hire request: ${shown.model}, ${trip.from} to ${trip.until}`, text));
     else window.open(whatsapp(text), "_blank", "noopener,noreferrer");
     setSent(via);
   }
@@ -154,10 +158,21 @@ export default function BookingSheet({
           </div>
 
           <form onSubmit={send} className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
-            <p className="text-sm text-bark/60">
-              {days ? `${days} ${days === 1 ? "day" : "days"} · ` : ""}
-              {driving} · {shown.seats} passengers + driver
-            </p>
+            <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl bg-bark/10 text-sm ring-1 ring-bark/10">
+              {[
+                ["Seats", `${shown.seats} + driver`],
+                ["Luggage", shown.bags ? (shown.bags === 1 ? "1 bag" : `${shown.bags} bags`) : "Ask us"],
+                ["Gearbox", shown.gearbox],
+                ["Fuel", shown.fuel],
+                ["Engine", shown.engine],
+                ["Drive", shown.fourByFour ? "4x4" : "2WD"],
+              ].map(([term, value]) => (
+                <div key={term} className="bg-white px-3 py-2.5">
+                  <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-bark/45">{term}</dt>
+                  <dd className="mt-0.5">{value}</dd>
+                </div>
+              ))}
+            </dl>
 
             <fieldset>
               <legend className={label}>Driving</legend>
@@ -191,6 +206,64 @@ export default function BookingSheet({
                 <input type="time" name="time" className={field} />
               </label>
             </div>
+
+            <section aria-labelledby="sheet-price" className="rounded-2xl bg-white p-4 ring-1 ring-bark/10 sm:p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h3 id="sheet-price" className="text-sm font-medium">
+                  KES per day
+                </h3>
+                <p className="text-xs text-bark/50">The longer you keep it, the less a day</p>
+              </div>
+              <ol className="mt-3 grid grid-cols-3 gap-1 rounded-xl bg-[#f4efe6] p-1">
+                {RATE_BANDS.map(([band, span]) => {
+                  const current = !!days && bandFor(days) === band;
+                  return (
+                    <li key={band} aria-current={current || undefined} className="relative rounded-lg px-2.5 py-2">
+                      {/* slides to whichever band the dates land in */}
+                      {current && <motion.span layoutId="rate-band" transition={{ type: "spring", bounce: 0.18, duration: 0.5 }} className="absolute inset-0 rounded-lg bg-canopy" />}
+                      <span className={`relative block text-[11px] transition-colors ${current ? "text-shell/75" : "text-bark/50"}`}>{span}</span>
+                      {/* the currency sits in the heading, so the figures hold one line in a phone-width cell */}
+                      <span className={`relative block whitespace-nowrap text-[15px] font-medium tabular-nums transition-colors ${current ? "text-shell" : "text-bark"}`}>
+                        {shown.rates[band].toLocaleString("en-KE")}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              {estimate && days ? (
+                <>
+                  <dl className="mt-4 grid gap-1.5 text-sm">
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-bark/60">
+                        {kes(estimate.rate)} × {daysLabel(days)}
+                        {estimate.saved > 0 && <span className="text-canopy"> · {estimate.band === "week" ? "weekly" : "monthly"} rate</span>}
+                      </dt>
+                      <dd className="tabular-nums">{kes(estimate.vehicle)}</dd>
+                    </div>
+                    {driving === "With a driver" && (
+                      <div className="flex justify-between gap-4">
+                        <dt className="text-bark/60">{shown.driverOnly ? "Driver" : `Driver, ${kes(DRIVER_PER_DAY)} × ${daysLabel(days)}`}</dt>
+                        <dd className="tabular-nums">{shown.driverOnly ? "Included" : kes(estimate.driver)}</dd>
+                      </div>
+                    )}
+                    <div className="mt-1.5 flex items-baseline justify-between gap-4 border-t border-bark/10 pt-3">
+                      <dt className="font-medium">Estimated total</dt>
+                      <dd className="font-display text-2xl tabular-nums">{kes(estimate.total)}</dd>
+                    </div>
+                  </dl>
+                  {/* kept out of the sum above: the total already has the cheaper rate in it */}
+                  {estimate.saved > 0 && <p className="mt-1 text-right text-xs text-canopy">{kes(estimate.saved)} less than the daily rate</p>}
+                </>
+              ) : (
+                <p className="mt-4 text-sm text-bark/55">Add your dates to see the total.</p>
+              )}
+              <p className="mt-3 text-pretty text-xs text-bark/50">
+                {driving === "With a driver"
+                  ? "Fuel is extra, and nights away from Nairobi add the driver’s room and meals."
+                  : "Fuel is extra, and a refundable deposit is held while you have the car."}
+              </p>
+            </section>
 
             <div className="grid gap-3 sm:grid-cols-2">
               <label className={label}>
