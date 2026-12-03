@@ -219,7 +219,7 @@ export default function PopularPlaces() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-canopy">Popular places</p>
             <h2
               id="places-title"
-              className="mt-5 text-balance font-display text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.96] tracking-[-0.02em] [font-variation-settings:'SOFT'_50]"
+              className="mt-5 text-balance font-display text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.96] tracking-[-0.02em]"
             >
               The places everyone asks about. <em className="text-canopy">For good reason.</em>
             </h2>

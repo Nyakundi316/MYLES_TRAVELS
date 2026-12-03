@@ -11,6 +11,7 @@ export const CONTACT = {
 
 // The tours side of the site. Car hire is kept apart and reached through its own button.
 export const NAV = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
   { href: "/why-myles", label: "Why Myles" },

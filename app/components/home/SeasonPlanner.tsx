@@ -69,7 +69,7 @@ export default function SeasonPlanner() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-canopy">When to go</p>
             <h2
               id="seasons-title"
-              className="mt-5 text-balance font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-[0.98] tracking-[-0.02em] [font-variation-settings:'SOFT'_50]"
+              className="mt-5 text-balance font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-[0.98] tracking-[-0.02em]"
             >
               There’s no bad month. <em className="text-canopy">Just different trips.</em>
             </h2>
@@ -179,7 +179,8 @@ export default function SeasonPlanner() {
                 exit={{ opacity: 0, x: -10 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="flex items-start justify-between gap-4">
+                {/* wraps so a long month like December can push the badge under it on a narrow card */}
+                <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                   <h3 className="font-display text-[2.2rem] leading-none">{name}</h3>
                   {month === now && (
                     <span className="mt-1 shrink-0 rounded-full bg-canopy/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-canopy">

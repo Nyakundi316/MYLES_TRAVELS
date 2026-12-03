@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Roboto is self-hosted, Latin subset only (next/font/google also pulls the other subsets, and those
+// kept timing out and failing the build). It's the variable cut, so the in-between weights the calm
+// type scale in globals.css asks for render as set; the italic is for the <em> lines in the headings.
+const roboto = localFont({
+  variable: "--font-roboto",
+  src: [
+    { path: "./fonts/roboto-latin.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/roboto-latin-italic.woff2", weight: "100 900", style: "italic" },
+  ],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["SOFT", "opsz"],
 });
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${roboto.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

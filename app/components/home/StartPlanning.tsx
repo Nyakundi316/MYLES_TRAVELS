@@ -29,7 +29,7 @@ export default function StartPlanning() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 text-balance font-display text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[0.95] tracking-[-0.025em] [font-variation-settings:'SOFT'_40]"
+            className="mt-5 text-balance font-display text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[0.95] tracking-[-0.025em]"
           >
             A rough idea <em className="text-sage">is enough to start.</em>
           </motion.h2>

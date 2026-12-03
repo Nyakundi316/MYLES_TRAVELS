@@ -57,8 +57,9 @@ export default function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           }`}
         />
 
+        {/* from md up, two equal outer columns keep the nav centred on the page, not between logo and buttons */}
         <div
-          className={`flex items-center gap-6 px-5 transition-[padding] duration-500 md:px-10 lg:gap-10 ${
+          className={`flex items-center gap-6 px-5 transition-[padding] duration-500 md:grid md:grid-cols-[1fr_auto_1fr] md:px-10 lg:gap-10 ${
             overlay && !frosted ? "py-5 md:py-7" : "py-3.5 md:py-4"
           }`}
         >
@@ -67,7 +68,7 @@ export default function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             onClick={close}
             aria-label={`${BUSINESS}, home`}
             // the artwork was drawn on white, so it brings a scrap of paper with it onto the dark bar
-            className="group shrink-0 rounded-xl bg-dusk px-1.5 py-1 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.8)]"
+            className="group shrink-0 justify-self-start rounded-xl bg-dusk px-1.5 py-1 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.8)]"
           >
             <Image src={emblem} alt="" sizes="56px" loading="eager" className="w-14 origin-[28%_90%] motion-safe:group-hover:animate-sway" />
           </Link>
@@ -111,7 +112,7 @@ export default function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             })}
           </nav>
 
-          <div className="ml-auto flex items-center gap-3 md:gap-4">
+          <div className="ml-auto flex items-center gap-3 justify-self-end md:gap-4">
             <a
               href={CONTACT.tel}
               className="group mr-1 hidden items-center gap-2 text-sm tabular-nums text-dusk/80 transition-colors hover:text-dusk lg:inline-flex"

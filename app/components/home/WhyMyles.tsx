@@ -56,7 +56,7 @@ export default function WhyMyles() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-canopy">Why Myles</p>
             <h2
               id="why-title"
-              className="mt-5 text-balance font-display text-[clamp(2.2rem,4vw,3.5rem)] leading-[0.98] tracking-[-0.02em] [font-variation-settings:'SOFT'_50]"
+              className="mt-5 text-balance font-display text-[clamp(2.2rem,4vw,3.5rem)] leading-[0.98] tracking-[-0.02em]"
             >
               The boring parts, done properly. <em className="text-canopy">So the trip isn’t.</em>
             </h2>

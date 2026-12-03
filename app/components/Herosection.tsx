@@ -115,7 +115,7 @@ export default function Herosection() {
               Tours · Safaris · Vehicle hire
             </p>
             {/* sized by height too, so the copy stays in the sky on short laptop screens */}
-            <h1 className="mt-5 text-balance font-display text-[clamp(2.2rem,min(9.6vw,9vh),5.4rem)] leading-[0.94] tracking-tight [font-variation-settings:'SOFT'_40] [text-shadow:0_2px_30px_rgba(0,0,0,0.25)]">
+            <h1 className="mt-5 text-balance font-display text-[clamp(2.2rem,min(9.6vw,9vh),5.4rem)] leading-[0.94] tracking-tight [text-shadow:0_2px_30px_rgba(0,0,0,0.25)]">
               <span className="block overflow-hidden pb-[0.06em]">
                 <span className="block animate-rise motion-reduce:animate-none">Barefoot in Diani.</span>
               </span>
@@ -270,7 +270,7 @@ function TripCard({ trip }: { trip: (typeof TRIPS)[TripKey] }) {
       </motion.p>
       <motion.h2
         variants={lift}
-        className="mt-4 text-balance font-display text-[clamp(2.1rem,3.8vw,3.9rem)] leading-[0.98] tracking-[-0.02em] [font-variation-settings:'SOFT'_40] [text-shadow:0_2px_30px_rgba(0,0,0,0.3)]"
+        className="mt-4 text-balance font-display text-[clamp(2.1rem,3.8vw,3.9rem)] leading-[0.98] tracking-[-0.02em] [text-shadow:0_2px_30px_rgba(0,0,0,0.3)]"
       >
         {trip.title}
       </motion.h2>
@@ -337,7 +337,7 @@ function Finale({ shown }: { shown: boolean }) {
         </motion.p>
         <motion.h2
           variants={lift}
-          className="mt-4 text-balance font-display text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[0.95] tracking-[-0.02em] [font-variation-settings:'SOFT'_40] [text-shadow:0_2px_30px_rgba(0,0,0,0.4)]"
+          className="mt-4 text-balance font-display text-[clamp(2.2rem,4.6vw,4.4rem)] leading-[0.95] tracking-[-0.02em] [text-shadow:0_2px_30px_rgba(0,0,0,0.4)]"
         >
           That was our road. <em>Now plan yours.</em>
         </motion.h2>

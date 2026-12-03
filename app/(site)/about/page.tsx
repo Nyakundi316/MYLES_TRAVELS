@@ -21,7 +21,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-5 text-balance font-display text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.02em] [font-variation-settings:'SOFT'_50]"
+            className="mt-5 text-balance font-display text-[clamp(2.3rem,5vw,4.4rem)] leading-[0.98] tracking-[-0.02em]"
           >
             From the arrivals hall to the Mara, <em className="text-canopy">and everywhere in between.</em>
           </motion.h1>
