@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PHOTOS } from "@/app/components/hero/journey";
+import { getFleet } from "../../fleet";
 import { CONTACT, DRIVER_PER_DAY, kes, whatsapp } from "../../site";
 import HireDesk from "./hire-desk";
 
 export const metadata: Metadata = {
   title: "Car hire in Nairobi",
   description:
-    "Self-drive and chauffeur-driven car hire from Nairobi: saloons, SUVs, Land Cruisers, minivans, HiAce tour vans and Coaster buses, priced by the day with lower rates by the week and the month.",
+    "Self-drive and chauffeur-driven car hire from Nairobi: SUVs, Prados and pop-top safari Land Cruisers, luxury 4x4s from the Land Cruiser 300 to the G-Class, Mercedes saloons, vans and Coaster buses, priced by the day with lower rates by the week and the month.",
 };
 
 const STEPS = [
@@ -20,11 +21,11 @@ const STEPS = [
 const SELF_DRIVE_NEEDS = ["A valid driving licence", "Your national ID or passport", "A refundable deposit, with the amount in your quote"];
 const WITH_A_DRIVER = ["Airport runs", "Safaris", "Business days", "Weddings", "Conferences & launches", "Hire that runs for months"];
 
+// "Can I drive myself?" goes first, worked out from the fleet so it names whichever vehicles are driver-only.
 const QUESTIONS = [
-  ["Can I drive myself?", "Yes, by the day, the week or the month. The one exception is the Coaster, which always goes out with one of our drivers."],
   ["Will you bring the car to me?", "Tell us where in Nairobi: JKIA arrivals, your hotel or an address. We agree the handover when we confirm the booking."],
   ["Are the vehicles insured?", "Yes. Every vehicle is insured, cleaned and properly serviced before it goes out."],
-  ["Can I take one on safari?", "Yes. The Land Cruiser, Prado, HiAce and Coaster are kitted for the parks, and a driver-guide can come along."],
+  ["Can I take one on safari?", "Yes. The pop-top Land Cruisers are built for game drives, and the Prado, Fortuner and Hilux handle the park roads. A driver-guide can come along."],
   ["Do you do weddings, events and long hires?", "Yes: weddings, conferences and launches, or hire that runs for months. Send the dates and how many vehicles you need."],
   [
     "What will it cost?",
@@ -32,8 +33,16 @@ const QUESTIONS = [
   ],
 ] as const;
 
-export default function CarHirePage() {
+export default async function CarHirePage() {
   const hero = PHOTOS.gameDrive;
+  const fleet = await getFleet();
+  const chauffeured = fleet.filter((car) => car.driverOnly).map((car) => car.model);
+  const selfDrive = !chauffeured.length
+    ? "Yes, any of them, by the day, the week or the month."
+    : chauffeured.length === 1
+      ? `Yes, by the day, the week or the month. The one exception is the ${chauffeured[0]}, which always goes out with one of our drivers.`
+      : `Yes, by the day, the week or the month. The exceptions are the ${new Intl.ListFormat("en-GB").format(chauffeured)}, which always go out with one of our drivers.`;
+  const questions = [["Can I drive myself?", selfDrive], ...QUESTIONS];
   return (
     <div className="flex-1 overflow-x-clip bg-[#fbf8f2] text-bark">
       <section aria-labelledby="hire-title" className="mx-auto grid max-w-7xl gap-y-10 px-5 pt-14 md:px-10 md:pt-20 lg:grid-cols-12 lg:gap-x-10">
@@ -86,7 +95,7 @@ export default function CarHirePage() {
         </figure>
       </section>
 
-      <HireDesk />
+      <HireDesk fleet={fleet} />
 
       <section aria-labelledby="how-title" className="mx-auto grid max-w-7xl gap-y-10 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-4">
@@ -159,7 +168,7 @@ export default function CarHirePage() {
         </div>
 
         <div className="border-t border-bark/12 lg:col-span-7 lg:col-start-6">
-          {QUESTIONS.map(([question, answer]) => (
+          {questions.map(([question, answer]) => (
             <details
               key={question}
               className="group border-b border-bark/12 [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-clip details-content:transition-[height,content-visibility] details-content:duration-300 details-content:transition-discrete open:details-content:h-auto motion-reduce:details-content:transition-none"

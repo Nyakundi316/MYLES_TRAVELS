@@ -1,6 +1,7 @@
 import Link from "next/link";
 import * as motion from "motion/react-client";
-import { FLEET, VEHICLE_GROUPS, kes } from "../../site";
+import { getFleet } from "../../fleet";
+import { VEHICLE_GROUPS, kes } from "../../site";
 
 // Two kinds of visitor land on the home page: people planning a trip, and people who only need a
 // vehicle. Same company, two desks, so each gets its own half instead of sharing one list.
@@ -17,7 +18,8 @@ const TRIP_DESK = [
 const bleedLeft = "lg:[box-shadow:0_0_0_100vmax_var(--color-thicket)] lg:[clip-path:inset(0_0_0_-100vmax)]";
 const bleedRight = "lg:[box-shadow:0_0_0_100vmax_var(--color-sage)] lg:[clip-path:inset(0_-100vmax_0_0)]";
 
-export default function TwoDesks() {
+export default async function TwoDesks() {
+  const fleet = await getFleet();
   return (
     <section aria-label="Tours or car hire" className="overflow-x-clip">
       <div className="mx-auto grid max-w-7xl lg:grid-cols-12">
@@ -70,7 +72,8 @@ export default function TwoDesks() {
             {/* the fleet by type rather than car by car, so the list holds its size as vehicles are added */}
             <ul className="mt-8 border-t border-thicket/15">
               {VEHICLE_GROUPS.map(([group, name]) => {
-                const cars = FLEET.filter((car) => car.group === group);
+                const cars = fleet.filter((car) => car.group === group);
+                if (!cars.length) return null;
                 return (
                   <li key={group} className="border-b border-thicket/15 py-4">
                     <p className="flex items-baseline justify-between gap-4">
@@ -81,7 +84,7 @@ export default function TwoDesks() {
                         <span className="text-thicket/60">/day</span>
                       </span>
                     </p>
-                    <p className="mt-1 text-pretty text-sm text-thicket/65">{cars.map((car) => car.model.replace(/^(Toyota|Nissan|Mercedes-Benz) /, "")).join(", ")}</p>
+                    <p className="mt-1 text-pretty text-sm text-thicket/65">{cars.map((car) => car.model.replace(/^(Toyota|Nissan|Mercedes-Benz|Mazda|Lexus|BMW) /, "")).join(", ")}</p>
                   </li>
                 );
               })}

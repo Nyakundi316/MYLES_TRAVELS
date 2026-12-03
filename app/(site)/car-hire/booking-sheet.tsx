@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { motion } from "motion/react";
 import { DRIVER_PER_DAY, RATE_BANDS, bandFor, kes, mailto, quote, whatsapp, type Vehicle } from "../../site";
-import { FLEET_PHOTOS } from "./fleet-photos";
+import { SheetPhotos } from "./fleet-gallery";
 
 export const DRIVING = ["Self-drive", "With a driver"] as const;
 export type Driving = (typeof DRIVING)[number];
@@ -121,8 +120,6 @@ export default function BookingSheet({
     setSent(via);
   }
 
-  const photo = shown ? FLEET_PHOTOS[shown.slug] : null;
-
   return (
     <dialog
       ref={sheet}
@@ -134,11 +131,10 @@ export default function BookingSheet({
       }}
       className="hire-sheet m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-[#fbf8f2] p-0 text-bark shadow-[0_-24px_60px_-24px_rgba(0,0,0,0.45)] sm:mt-0 sm:ml-auto sm:h-dvh sm:max-h-none sm:w-[31rem] sm:rounded-none sm:rounded-l-[1.75rem]"
     >
-      {shown && photo && (
+      {shown && (
         <div className="flex min-h-full flex-col">
-          <div className="relative h-44 shrink-0 sm:h-56">
-            <Image src={photo.src} alt="" fill sizes="(min-width: 640px) 31rem, 100vw" className="object-cover" />
-            <div aria-hidden className="absolute inset-0 bg-linear-to-t from-black/45 to-black/0 to-55%" />
+          {/* keyed so another vehicle opens on its cover, not wherever the last one was left */}
+          <SheetPhotos key={shown.slug} photos={shown.photos} model={shown.model}>
             <button
               type="button"
               onClick={() => sheet.current?.close()}
@@ -149,13 +145,14 @@ export default function BookingSheet({
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
             </button>
-            <div className="absolute inset-x-6 bottom-4 text-dusk sm:inset-x-7">
+            {/* lets a swipe that starts on the title still move the photos */}
+            <div className="pointer-events-none absolute inset-x-6 bottom-4 text-dusk sm:inset-x-7">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-dusk/75">{shown.kind}</p>
               <h2 id="sheet-title" className="mt-1 font-display text-[1.9rem] leading-none">
                 {shown.model}
               </h2>
             </div>
-          </div>
+          </SheetPhotos>
 
           <form onSubmit={send} className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
             <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl bg-bark/10 text-sm ring-1 ring-bark/10">

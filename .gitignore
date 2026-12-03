@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# the fleet's original WhatsApp photos and videos; the site uses the cropped copies in public/fleet
+/All vehicle/

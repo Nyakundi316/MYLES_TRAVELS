@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // fleet photos uploaded to the public `fleet` bucket
+    remotePatterns: [{ protocol: "https", hostname: "ejxpvupminaznehogljs.supabase.co", pathname: "/storage/v1/object/public/fleet/**" }],
+  },
   turbopack: {
     rules: {
       "*.css": {
